@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js on Cloudflare: Voice AI Assistant
+This is a [Next.js](https://nextjs.org) pre-configured to run on Cloudflare using [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare).
+
+Try it out: [Live Demo](https://nextjs-cloudflare-voice-ai.kylejaycampbell.workers.dev/)
 
 ## Getting Started
+Note that I use yarn in this README, but you can remove yarn.lock and use npm, pnpm, or bun if you like
 
-First, run the development server:
-
+Update `worker-configuration.d.ts` by running:
 ```bash
-npm run dev
-# or
+cd worker && yarn cf-typegen
+```
+
+Leave the Durable Object Worker running. It serves as a local WebSocket server:
+```bash
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+
+Run Next.js development server from root directory (the Durable Object server must also be running):
+
+First, copy `.env.example` to `.env.local`
+```bash
+cp .env.example .env.local
+```
+
+Then, run:
+```bash
+yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy on Cloudflare
+Before deploying, log in with your Cloudflare account by running:
+```bash
+npx wrangler login
+```
+You will be directed to a web page asking you to log in to the Cloudflare dashboard. After you have logged in, you will be asked if Wrangler can make changes to your Cloudflare account. Scroll down and select Allow to continue.
 
-## Learn More
+Change into your Durable Object Worker directory:
+```bash
+cd worker
+```
 
-To learn more about Next.js, take a look at the following resources:
+Deploy the Worker:
+```bash
+yarn deploy
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy only the host from the generated Worker URL, excluding the protocol, and set NEXT_PUBLIC_WS_HOST in .env.local to this value (e.g., worker-unique-identifier.workers.dev).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Change into your root directory and deploy your Next.js app:
 
-## Deploy on Vercel
+```bash
+yarn deploy
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Or [connect a Github or Gitlab repository](https://developers.cloudflare.com/workers/ci-cd/), and Cloudflare will automatically build and deploy each pull request you merge to your production branch.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Community
+If you found this useful and would like to join my free AI builders community: [Discord](https://discord.gg/v6nj7dShND)
+
+## References
+
+- [talk2ai - Cloudflare AI Voice Assistant ](https://github.com/megaconfidence/talk2ai/tree/main)
+- [Build Live Cursors with Next.js, RPC, and Durable Objects](https://developers.cloudflare.com/workers/tutorials/live-cursors-with-nextjs-rpc-do/)

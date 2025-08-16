@@ -11,11 +11,19 @@
 		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts"
 	},
+	"workspaces": [
+		".",
+		"worker"
+	],
 	"dependencies": {
+		"@cloudflare/ai": "^1.2.2",
 		"@opennextjs/cloudflare": "^1.6.5",
+		"@ricky0123/vad-react": "^0.0.30",
 		"next": "15.4.6",
+		"p-queue": "^8.1.0",
 		"react": "19.1.0",
-		"react-dom": "19.1.0"
+		"react-dom": "19.1.0",
+		"zod": "^4.0.17"
 	},
 	"devDependencies": {
 		"@eslint/eslintrc": "^3",
