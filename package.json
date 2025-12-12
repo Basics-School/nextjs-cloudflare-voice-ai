@@ -19,7 +19,7 @@
 		"@cloudflare/ai": "^1.2.2",
 		"@opennextjs/cloudflare": "^1.6.5",
 		"@ricky0123/vad-react": "^0.0.30",
-		"next": "15.4.6",
+		"next": "15.4.9",
 		"p-queue": "^8.1.0",
 		"react": "19.1.0",
 		"react-dom": "19.1.0",
